@@ -1,0 +1,270 @@
+/**
+ * Elementor Tabbed Gallery Widget Styles
+ * Responsive tabbed gallery with golden pill-shaped tabs
+ */
+
+/* Widget Container */
+.elementor-tabbed-gallery-widget {
+    width: 100%;
+    background: transparent;
+    position: relative;
+}
+
+/* Tabs Container */
+.etg-tabs-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    padding: 5px 0;
+    flex-wrap: nowrap;
+}
+
+/* Hide scrollbar for all browsers */
+.etg-tabs-container::-webkit-scrollbar {
+    display: none;
+}
+
+.etg-tabs-container {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Tab Button Base Styles */
+.etg-tab-button {
+    display: inline-block;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: inherit;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 2px solid #D4A047;
+    border-radius: 50px;
+    background-color: transparent;
+    color: #D4A047;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Tab Button Hover State */
+.etg-tab-button:hover {
+    opacity: 0.8;
+    transform: translateY(-2px);
+}
+
+/* Tab Button Active State */
+.etg-tab-button.active {
+    background-color: #D4A047;
+    color: #FFFFFF;
+    border-color: #D4A047;
+}
+
+/* Gallery Container */
+.etg-gallery-container {
+    width: 100%;
+    margin-top: 30px;
+    position: relative;
+}
+
+/* Gallery Content Sections */
+.etg-gallery-content {
+    display: none;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.etg-gallery-content.active {
+    display: block;
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Gallery Grid */
+.etg-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    width: 100%;
+}
+
+/* Gallery Item */
+.etg-gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: transparent;
+}
+
+.etg-gallery-item a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.etg-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.etg-gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Responsive Design - Tablet */
+@media (max-width: 1024px) {
+    .etg-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .etg-tab-button {
+        font-size: 15px;
+        padding: 10px 25px;
+    }
+}
+
+/* Responsive Design - Mobile */
+@media (max-width: 768px) {
+    /* Mobile tabs - horizontal swipe without scrollbar */
+    .etg-tabs-container {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        padding: 5px 2px;
+        gap: 8px;
+    }
+
+    .etg-tab-button {
+        scroll-snap-align: start;
+        font-size: 14px;
+        padding: 10px 20px;
+        min-width: auto;
+    }
+
+    .etg-gallery-grid {
+        grid-template-columns: repeat(1, 1fr);
+        gap: 10px;
+    }
+
+    .etg-gallery-container {
+        margin-top: 20px;
+    }
+}
+
+/* Very small mobile devices */
+@media (max-width: 480px) {
+    .etg-tab-button {
+        font-size: 13px;
+        padding: 8px 18px;
+    }
+
+    .etg-tabs-container {
+        gap: 6px;
+    }
+}
+
+/* Touch device optimization */
+@media (hover: none) and (pointer: coarse) {
+    .etg-tab-button:hover {
+        transform: none;
+        opacity: 1;
+    }
+
+    .etg-tab-button:active {
+        transform: scale(0.98);
+    }
+}
+
+/* Loading State */
+.etg-gallery-item.loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Accessibility */
+.etg-tab-button:focus {
+    outline: 2px solid #D4A047;
+    outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+    .etg-tabs-container {
+        overflow: visible;
+    }
+
+    .etg-gallery-content {
+        display: block !important;
+        page-break-inside: avoid;
+    }
+}
+
+/* RTL Support */
+[dir="rtl"] .etg-tabs-container {
+    direction: rtl;
+}
+
+[dir="rtl"] .etg-tab-button {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+[dir="rtl"] .etg-tab-button:last-child {
+    margin-left: 0;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .etg-tab-button {
+        border-width: 3px;
+    }
+
+    .etg-tab-button.active {
+        border-width: 3px;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .etg-tab-button,
+    .etg-gallery-item img,
+    .etg-gallery-content {
+        transition: none;
+        animation: none;
+    }
+
+    .etg-tabs-container {
+        scroll-behavior: auto;
+    }
+}
