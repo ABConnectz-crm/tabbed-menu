@@ -177,6 +177,48 @@ class Elementor_Tabbed_Gallery_Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_responsive_control(
+            'tabs_alignment',
+            [
+                'label' => __( 'Tabs Alignment', 'elementor-tabbed-gallery' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start' => [
+                        'title' => __( 'Left', 'elementor-tabbed-gallery' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => __( 'Center', 'elementor-tabbed-gallery' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'flex-end' => [
+                        'title' => __( 'Right', 'elementor-tabbed-gallery' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                    'space-between' => [
+                        'title' => __( 'Justified', 'elementor-tabbed-gallery' ),
+                        'icon' => 'eicon-text-align-justify',
+                    ],
+                ],
+                'default' => 'flex-start',
+                'selectors' => [
+                    '{{WRAPPER}} .etg-tabs-container' => 'justify-content: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'tabs_container_padding',
+            [
+                'label' => __( 'Tabs Container Padding', 'elementor-tabbed-gallery' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .etg-tabs-container' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
             'tab_spacing',
             [
                 'label' => __( 'Spacing Between Tabs', 'elementor-tabbed-gallery' ),
